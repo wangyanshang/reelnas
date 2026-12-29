@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Support Center — ReelNAS</title>
+  <meta name="description" content="ReelNAS Support Center: Synology DSM, fnOS, SMB2/3, WebDAV, and Alist/OpenList connection guide, dual LAN/remote switching, offline queue troubleshooting, and zero-PII Copy Diagnostics instructions.">
+  <link rel="canonical" href="https://wangyanshang.github.io/reelnas/support/">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../" aria-label="ReelNAS Home">
+        <img class="brand-mark" src="../assets/favicon.svg" alt="" width="30" height="30">
+        <span>ReelNAS</span>
+        <span class="brand-tag">Support</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../">Overview</a>
+        <a href="../privacy/">Privacy</a>
+        <a href="../terms/">Terms</a>
+        <a href="../support/" aria-current="page">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="doc-hero">
+      <div class="container">
+        <p class="section-kicker">Support Center</p>
+        <h1>NAS Protocol Setup, Playback &amp; Zero-PII Diagnostics</h1>
+        <p class="doc-meta">Direct troubleshooting for Synology DSM, fnOS, SMB2/3, WebDAV, Alist/OpenList, and offline caching</p>
+      </div>
+    </section>
+
+    <section class="container doc-body">
+      <div class="doc-card">
+        <h2>1. Quick NAS Connection Guide</h2>
+        <ol>
+          <li><strong>Synology DSM 6/7:</strong> Choose <strong>Synology DSM</strong> in <em>Sources &rarr; Add NAS Source</em>, enter your LAN URL (for example <code>http://192.168.1.10:5000</code> or <code>https://nas.local:5001</code>) and optional remote HTTPS/IPv6 URL, sign in with an account that has File Station read permission, and enter your OTP code if 2FA is enabled.</li>
+          <li><strong>SMB2/3 (TrueNAS, Unraid, QNAP, Synology, Windows/macOS):</strong> Tap <strong>Scan LAN</strong> for mDNS discovery or enter the host IP and share name. Ensure SMB2 or SMB3 is enabled on your NAS (legacy SMBv1 is disabled by default for security).</li>
+          <li><strong>fnOS &amp; WebDAV:</strong> Select <strong>fnOS</strong> or <strong>WebDAV</strong>, enter your WebDAV base URL (HTTPS recommended for remote IPv6/DDNS access), and verify credentials with <strong>Test Connection</strong> before saving.</li>
+          <li><strong>Alist / OpenList:</strong> Select <strong>Alist</strong>, enter your self-hosted Alist/OpenList endpoint and credentials, then browse and import the folders you want in your vertical feed.</li>
+        </ol>
+      </div>
+
+      <div class="doc-card">
+        <h2>2. Dual LAN &amp; Remote Auto-Switching</h2>
+        <p>
+          Configure both a <strong>LAN URL</strong> and a <strong>Remote URL</strong> inside any NAS source card. ReelNAS probes your local LAN route first when you are on home Wi-Fi for maximum bitrate and automatically falls back to your remote HTTPS/IPv6 route when you switch to cellular or travel Wi-Fi.
+        </p>
+        <ul>
+          <li><strong>Self-Signed LAN Certificates:</strong> If your home NAS uses a self-signed HTTPS certificate, enable explicit self-signed trust on that specific source card.</li>
+          <li><strong>Directory Sorting:</strong> Open any NAS source directory and tap the top-right sort menu to switch between natural-numeric name order (<code>Name ↑ / ↓</code>) and creation/modification date (<code>Date ↓ / ↑</code>).</li>
+        </ul>
+      </div>
+
+      <div class="doc-card">
+        <h2>3. Permissions &amp; Playback Troubleshooting</h2>
+        <h3>Local Network Permission (iOS / iPadOS)</h3>
+        <p>
+          If LAN discovery or local IP connections time out, open <strong>iOS Settings &rarr; Privacy &amp; Security &rarr; Local Network</strong> and verify <strong>ReelNAS</strong> is enabled.
+        </p>
+        <h3>Hardware vs Pure LGPL libmpv Decoding</h3>
+        <p>
+          MP4, MOV, and M4V default to hardware decoding (<code>AVPlayer</code> / <code>Media3 HW</code>) for peak efficiency. If a file uses MKV, M2TS, AVI, RMVB, BDMV, ISO, or stylized ASS subtitles, ReelNAS Pro automatically routes playback through the embedded pure LGPL <code>libmpv</code> engine.
+        </p>
+        <h3>Resumable Offline Downloads</h3>
+        <p>
+          Check <strong>Offline &rarr; Offline Library Visible</strong> if downloaded videos do not appear in your main Reels channels. For large 4K folders, keep <strong>Wi-Fi Only</strong> enabled so cellular data is never consumed accidentally.
+        </p>
+      </div>
+
+      <div class="doc-card">
+        <h2>4. Submitting Anonymous Diagnostics (Zero PII)</h2>
+        <p>
+          ReelNAS never sends background telemetry. When reporting a protocol or playback issue, open <strong>ReelNAS &rarr; Settings &rarr; Copy Diagnostics</strong> to copy a sanitized technical summary to your clipboard, then paste it into a new GitHub Issue.
+        </p>
+        <div class="code-block">ReelNAS Diagnostics (Zero PII)
+App Version: 1.0.15 / 1.1.0
+Platform: iOS / Android
+Decoder Router: Hardware + Pure LGPL libmpv (-Dgpl=false)
+Configured Sources: 2 (Synology DSM, SMB3)
+Offline Queue: Active=0, Cached=4
+Last Error (Sanitized): [URLs, IPs, emails, tokens redacted]</div>
+        <p>
+          Diagnostics automatically strip server hostnames, IPv4/IPv6 addresses, usernames, passwords, Bearer/Basic headers, and session tokens.
+        </p>
+      </div>
+
+      <div class="doc-card">
+        <h2>5. File a Bug Report, Protocol Request, or Launch Question</h2>
+        <p>
+          All bug reports, NAS compatibility notes, and launch alerts are handled transparently on our public GitHub Issue Tracker — zero email harvesting, zero support portals requiring accounts beyond GitHub.
+        </p>
+        <div class="btn-row" style="margin-top: 16px;">
+          <a class="btn btn-primary" href="https://github.com/wangyanshang/reelnas/issues" target="_blank" rel="noopener noreferrer">Open GitHub Issues</a>
+          <a class="btn btn-secondary" href="https://testflight.apple.com/join/pwYzDJJs" target="_blank" rel="noopener noreferrer">Join iOS TestFlight Beta</a>
+          <a class="btn btn-secondary" href="../privacy/">Read Privacy Policy</a>
+          <a class="btn btn-secondary" href="../terms/">Read Terms of Service</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>ReelNAS</strong> · Support Center</div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../">Home</a>
+        <a href="../privacy/">Privacy</a>
+        <a href="../terms/">Terms</a>
+        <a href="../support/">Support</a>
+        <a href="https://github.com/wangyanshang/reelnas" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="../llms.txt">llms.txt</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

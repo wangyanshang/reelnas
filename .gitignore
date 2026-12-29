@@ -1,0 +1,6 @@
+# Local-only dual-market launch assets and receipts (excluded from public global repo)
+docs/LAUNCH_PLAYBOOK_72H.md
+REELNAS_DUAL_SITES_RECEIPT.md
+domestic/
+.DS_Store
+*.tmp

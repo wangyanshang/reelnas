@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Privacy Policy — ReelNAS</title>
+  <meta name="description" content="ReelNAS Privacy Policy: direct local-to-NAS connections, Apple Keychain and Android Keystore credential isolation, local biometric vault, zero cloud relays, zero user accounts, and zero tracking SDKs.">
+  <link rel="canonical" href="https://wangyanshang.github.io/reelnas/privacy/">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../" aria-label="ReelNAS Home">
+        <img class="brand-mark" src="../assets/favicon.svg" alt="" width="30" height="30">
+        <span>ReelNAS</span>
+        <span class="brand-tag">Privacy</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../">Overview</a>
+        <a href="../privacy/" aria-current="page">Privacy</a>
+        <a href="../terms/">Terms</a>
+        <a href="../support/">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="doc-hero">
+      <div class="container">
+        <p class="section-kicker">Privacy Policy</p>
+        <h1>Direct to Your NAS. Zero Cloud Relay. Zero Tracking.</h1>
+        <p class="doc-meta">Effective Date: December 30, 2026 · Applies to ReelNAS for iOS, iPadOS, Android, and this website</p>
+      </div>
+    </section>
+
+    <section class="container doc-body">
+      <div class="doc-card">
+        <h2>1. Privacy-First Architecture</h2>
+        <p>
+          ReelNAS is a local client player designed exclusively to stream and cache videos from private storage servers that you own or authorize. We do not operate cloud media proxies, we do not require user accounts, and we do not embed advertising, cross-app attribution, or behavioral analytics SDKs.
+        </p>
+      </div>
+
+      <div class="doc-card">
+        <h2>2. NAS Credentials &amp; Network Connections</h2>
+        <ul>
+          <li><strong>Direct Device-to-NAS Connections:</strong> All Synology DSM, fnOS, SMB2/3, WebDAV, and Alist/OpenList requests travel directly between your device and the server addresses you configure. No credentials, filenames, thumbnails, or streams pass through any developer-operated server.</li>
+          <li><strong>Hardware-Backed Secret Storage:</strong> Passwords, access tokens, and session secrets are stored exclusively on your device inside Apple Keychain (iOS/iPadOS) or Android Keystore-backed encrypted storage.</li>
+          <li><strong>Local Network Discovery:</strong> Local Network permission is used solely to discover NAS hosts on your Wi-Fi via mDNS/Bonjour and stream from LAN endpoints.</li>
+        </ul>
+      </div>
+
+      <div class="doc-card">
+        <h2>3. Local Playback, Offline Cache &amp; Biometric Vault</h2>
+        <ul>
+          <li><strong>On-Device Decoding &amp; Resume State:</strong> Video playback (AVPlayer / Media3 and pure LGPL libmpv), thumbnail generation, watch progress, and offline downloaded video files are stored strictly inside your device's local app sandbox.</li>
+          <li><strong>Face ID / Touch ID / Android Biometrics:</strong> Biometric checks are evaluated solely by the operating system's secure enclave to guard locked NAS paths and app entry. ReelNAS never receives or stores raw biometric data.</li>
+        </ul>
+      </div>
+
+      <div class="doc-card">
+        <h2>4. Store Billing &amp; Static Website</h2>
+        <ul>
+          <li><strong>In-App Purchases:</strong> Subscriptions and Lifetime unlocks for ReelNAS Pro are processed directly by Apple App Store (StoreKit) or Google Play Billing. ReelNAS never sees your payment card, billing address, or store account password.</li>
+          <li><strong>Zero-Cookie Website:</strong> This static website sets zero cookies, runs zero advertising pixels, and loads zero third-party tracking scripts. Infrastructure access logs are managed by GitHub Pages under GitHub's privacy policy.</li>
+          <li><strong>Voluntary Zero-PII Diagnostics:</strong> If you tap <em>Copy Diagnostics</em> in Settings to report a bug, ReelNAS copies only non-identifying technical metadata (app version, OS/ABI, active decoder engine, library counts, and regex-sanitized error summaries with all emails, URLs, IP addresses, and tokens stripped).</li>
+        </ul>
+      </div>
+
+      <div class="doc-card">
+        <h2>5. Data Control, Deletion &amp; Contact</h2>
+        <p>
+          Because ReelNAS does not store personal data on external servers, you retain complete ownership of all configurations, credentials, and offline files on your device. Clearing offline downloads inside Settings or uninstalling ReelNAS permanently deletes all local data.
+        </p>
+        <p>
+          For privacy questions, GDPR requests, or technical assistance, visit our <a href="../support/">Support Center</a> or open an issue on our <a href="https://github.com/wangyanshang/reelnas/issues" target="_blank" rel="noopener noreferrer">GitHub Issue Tracker</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>ReelNAS</strong> · Privacy Policy</div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../">Home</a>
+        <a href="../privacy/">Privacy</a>
+        <a href="../terms/">Terms</a>
+        <a href="../support/">Support</a>
+        <a href="https://github.com/wangyanshang/reelnas" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="../llms.txt">llms.txt</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

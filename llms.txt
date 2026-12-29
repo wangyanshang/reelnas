@@ -1,0 +1,39 @@
+# ReelNAS
+
+> Turn your private NAS into a fast, zero-ad vertical cinema. ReelNAS is a native private NAS video player for iOS, iPadOS, and Android that lets you swipe through Synology DSM, fnOS, SMB2/3, WebDAV, and Alist/OpenList video libraries like Reels — with pure LGPL 30+ format playback, resumable offline caching, and a per-folder biometric privacy vault.
+
+## Primary Links
+- Official Website: https://wangyanshang.github.io/reelnas/
+- Support & NAS Setup Guide: https://wangyanshang.github.io/reelnas/support/
+- Privacy Policy: https://wangyanshang.github.io/reelnas/privacy/
+- Terms of Service: https://wangyanshang.github.io/reelnas/terms/
+- OpenGraph Preview Image: https://wangyanshang.github.io/reelnas/assets/og-reelnas.png
+- Public iOS TestFlight Beta: https://testflight.apple.com/join/pwYzDJJs
+- GitHub Repository: https://github.com/wangyanshang/reelnas
+- Issue Tracker & Launch Waitlist: https://github.com/wangyanshang/reelnas/issues
+
+## Core Architecture & Capabilities
+- **Vertical Swipe Cinema + Landscape Fullscreen:** Instant vertical Reels-style swiping through your own NAS folders with zero feed algorithms, zero ads, and seamless one-tap rotation to widescreen cinema mode for 16:9 content.
+- **Direct Multi-Protocol NAS Connectivity:** Native support for Synology DSM 6/7 (File Station + OTP), fnOS, SMB2/3, WebDAV (HTTPS/TLS & IPv6), and Alist/OpenList with LAN mDNS discovery and automatic LAN/remote dual-endpoint switching.
+- **Dual-Engine Decoding (Hardware + Pure LGPL libmpv):** Hardware-accelerated AVPlayer / Media3 for MP4/MOV/M4V paired with a clean LGPL-only libmpv engine (`-Dgpl=false`, zero GPL contagion) for 30+ formats including MKV, M2TS, AVI, RMVB, BDMV, ISO, FLV, WMV, and external SRT/ASS subtitle sidecars.
+- **Directory Sorting & Full Multi-Line Folder Names:** Natural-numeric name sorting (e.g., Ep2 before Ep10) and creation/modification date sorting persisted across folders, plus full multi-line folder names with zero ellipsis clipping.
+- **Resumable Offline Queue:** HTTP Range & SMB resumable background downloads with concurrency controls, Wi-Fi-only guard, offline library visibility toggle, and recursive folder batch caching.
+- **Biometric Privacy Vault & Zero Telemetry:** Per-path and app-wide Face ID / Touch ID / Android Biometric lock, hardware Keychain/Keystore credential isolation, zero cloud servers, zero user accounts, zero tracking SDKs, and one-tap zero-PII Copy Diagnostics.
+
+## Single Source of Truth Pricing
+- **Free Forever ($0):**
+  - 1 NAS source (Synology DSM, fnOS, SMB2/3, WebDAV, or Alist/OpenList)
+  - Hardware-accelerated MP4 / MOV / M4V playback
+  - Unlimited vertical swipe cinema browsing & landscape fullscreen
+  - 2 offline download slots
+  - Bundled royalty-free demo clips
+  - Zero ads, zero user accounts, zero tracking
+- **ReelNAS Pro ($14.99 / year or $29.99 Lifetime · $19.99 48-hour Launch Early-Bird):**
+  - Full-format pure LGPL libmpv playback (30+ formats: MKV, M2TS, AVI, RMVB, BDMV, ISO, external SRT/ASS subtitles)
+  - Unlimited NAS sources & automatic LAN / remote dual-endpoint switching
+  - Unlimited multi-stream resumable offline queue & recursive folder batch caching
+  - Custom import filters & directory sorting controls
+  - Per-folder & app-wide Face ID / Touch ID / Biometric privacy vault lock
+
+## Release Status
+- iOS & iPadOS public beta is available free via Apple TestFlight (`https://testflight.apple.com/join/pwYzDJJs`); App Store and Google Play public releases are in final launch preparation.

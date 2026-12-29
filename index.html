@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ReelNAS — Turn Your Private NAS Into a Fast, Zero-Ad Vertical Cinema</title>
+  <meta name="description" content="Turn your private NAS into a fast, zero-ad vertical cinema. Swipe Synology DSM, fnOS, SMB2/3, WebDAV, and Alist/OpenList video libraries like Reels with pure LGPL 30+ format playback, resumable offline queues, and Face ID privacy lock.">
+  <link rel="canonical" href="https://wangyanshang.github.io/reelnas/">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./assets/site.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ReelNAS">
+  <meta property="og:title" content="ReelNAS — Turn Your Private NAS Into a Fast, Zero-Ad Vertical Cinema">
+  <meta property="og:description" content="Direct playback for Synology DSM, fnOS, SMB2/3, WebDAV, and Alist/OpenList. Pure LGPL 30+ formats, resumable offline downloads, biometric privacy vault, and zero tracking.">
+  <meta property="og:url" content="https://wangyanshang.github.io/reelnas/">
+  <meta property="og:image" content="https://wangyanshang.github.io/reelnas/assets/og-reelnas.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ReelNAS private vertical NAS video player showcasing OLED dark cinema UI and direct Synology, SMB2/3, WebDAV, and fnOS setup">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ReelNAS — Fast, Zero-Ad Vertical Cinema for Your Private NAS">
+  <meta name="twitter:description" content="Swipe Synology DSM, fnOS, SMB2/3, WebDAV, and Alist/OpenList videos like Reels. Pure LGPL 30+ formats, resumable offline queue, biometric vault.">
+  <meta name="twitter:image" content="https://wangyanshang.github.io/reelnas/assets/og-reelnas.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "ReelNAS",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "iOS 17+, iPadOS 17+, Android 8+",
+        "url": "https://wangyanshang.github.io/reelnas/",
+        "installUrl": "https://testflight.apple.com/join/pwYzDJJs",
+        "image": "https://wangyanshang.github.io/reelnas/assets/og-reelnas.png",
+        "screenshot": [
+          "https://wangyanshang.github.io/reelnas/assets/screen-reels-ios.png",
+          "https://wangyanshang.github.io/reelnas/assets/screen-nas-protocols.png",
+          "https://wangyanshang.github.io/reelnas/assets/screen-offline-queue.png",
+          "https://wangyanshang.github.io/reelnas/assets/screen-ipad-cinema.png"
+        ],
+        "description": "Turn your private NAS into a fast, zero-ad vertical cinema. Connect directly to Synology DSM, fnOS, SMB2/3, WebDAV, and Alist/OpenList with automatic LAN and remote switching, pure LGPL libmpv decoding for 30+ formats, resumable offline queues, and a per-folder biometric privacy vault.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free Forever",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "ReelNAS Pro Annual",
+            "price": "14.99",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "ReelNAS Pro Lifetime",
+            "price": "29.99",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "ReelNAS Pro Lifetime (48h Launch Early-Bird)",
+            "price": "19.99",
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which NAS servers and protocols does ReelNAS connect to directly?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ReelNAS connects directly to Synology DSM 6/7 (File Station with OTP), fnOS, SMB2/3 shares, WebDAV (HTTP/HTTPS and IPv6), and Alist/OpenList. No media server plugin or cloud transcoding box is required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does ReelNAS play MKV, M2TS, AVI, BDMV, and ISO files without server transcoding?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ReelNAS uses a dual-engine pipeline: native hardware decoding (AVPlayer on Apple devices, Media3 on Android) for MP4, MOV, and M4V, plus an embedded pure LGPL libmpv engine compiled with GPL disabled for 30+ formats including MKV, M2TS, AVI, RMVB, BDMV, ISO, and external SRT/ASS subtitles."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does ReelNAS upload my NAS credentials or watch history to any server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. Your NAS credentials stay encrypted in Apple Keychain or Android Keystore, connections go straight from your device to your own NAS, and ReelNAS includes zero accounts, zero ads, and zero tracking SDKs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is included in Free Forever vs ReelNAS Pro?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Free Forever ($0) includes 1 NAS source, hardware MP4/MOV/M4V playback, unlimited vertical swipe cinema browsing, 2 offline download slots, and bundled royalty-free demo clips. ReelNAS Pro ($14.99/year or $29.99 Lifetime, with a $19.99 48-hour launch early-bird offer) unlocks pure LGPL 30+ format playback, unlimited NAS sources, unlimited multi-stream resumable offline queues, custom import filters, and per-folder biometric privacy vault lock."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="ReelNAS Home">
+        <img class="brand-mark" src="./assets/favicon.svg" alt="" width="30" height="30">
+        <span>ReelNAS</span>
+        <span class="brand-tag">iOS · iPadOS · Android</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a class="hide-sm" href="#demo">Interactive Demo</a>
+        <a class="hide-sm" href="#screens">Screenshots</a>
+        <a class="hide-sm" href="#compare">Compare</a>
+        <a class="hide-sm" href="#pricing">Pricing</a>
+        <a href="./support/">Support</a>
+        <a class="nav-cta" href="#waitlist">Launch Alert</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Direct NAS · Zero Cloud · Pure LGPL Engine</span>
+          </div>
+          <h1>Turn your private NAS into a fast, zero-ad <span class="accent">vertical cinema.</span></h1>
+          <p class="hero-sub">
+            Swipe through Synology DSM, fnOS, SMB2/3, WebDAV, and Alist/OpenList folders with instant vertical Reels momentum — or rotate into full-screen cinema mode for 16:9 movies, backed by hardware + pure LGPL decoding, resumable offline queues, and a biometric privacy vault.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://testflight.apple.com/join/pwYzDJJs" target="_blank" rel="noopener noreferrer">Join Free iOS TestFlight Beta</a>
+            <a class="btn btn-secondary" href="#waitlist">Get $19.99 Early-Bird Alert</a>
+          </div>
+          <p class="hero-meta">
+            No media server required · No account sign-in · Zero ads or tracking SDKs · App Store &amp; Google Play launch coming soon.
+          </p>
+          <div class="telemetry-strip" aria-label="Key capabilities">
+            <div class="telemetry-item">
+              <span class="telemetry-val">5 Protocols</span>
+              <span class="telemetry-lbl">DSM · fnOS · SMB · WebDAV · Alist</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-val">30+ Formats</span>
+              <span class="telemetry-lbl">HW + Pure LGPL libmpv</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-val">0 Cloud</span>
+              <span class="telemetry-lbl">Direct LAN / IPv6 &amp; Keychain</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-stage" id="demo" aria-label="Interactive ReelNAS vertical swipe and offline queue preview">
+          <div class="demo-topbar">
+            <div class="channel-pills" role="group" aria-label="Switch NAS channel">
+              <button type="button" class="channel-pill" data-channel="all" aria-pressed="true">All NAS</button>
+              <button type="button" class="channel-pill" data-channel="synology" aria-pressed="false">Synology</button>
+              <button type="button" class="channel-pill" data-channel="fnos" aria-pressed="false">fnOS</button>
+              <button type="button" class="channel-pill" data-channel="vault" aria-pressed="false">Vault</button>
+            </div>
+            <span class="demo-engine-tag" id="demo-engine">HW Direct</span>
+          </div>
+
+          <div class="demo-split">
+            <div class="reel-viewport" id="demo-viewport" data-theme="indigo" tabindex="0" aria-label="Simulated vertical video player, use Up and Down arrow keys to switch clips">
+              <div class="reel-backdrop" aria-hidden="true"></div>
+              <div class="reel-hud-top">
+                <span class="hud-capsule"><span class="hud-dot" aria-hidden="true"></span><span id="demo-route">All Private NAS · LAN</span></span>
+                <span class="hud-capsule" id="demo-count">1 / 3</span>
+              </div>
+
+              <div class="reel-center-card">
+                <div class="reel-codec" id="demo-codec">4K HEVC · AVPlayer / Media3 HW</div>
+                <h3 class="reel-title" id="demo-title">Kyoto_Night_Walk_9x16.mp4</h3>
+                <p class="reel-meta" id="demo-meta">Synology DS923+ · 9:16 Portrait Fill · 00:48 · 118 MB</p>
+                <div class="reel-scrubber" aria-hidden="true">
+                  <div class="reel-scrubber-fill" id="demo-scrub"></div>
+                </div>
+              </div>
+
+              <div class="reel-hud-bottom">
+                <div class="reel-controls">
+                  <button type="button" class="hud-btn" id="demo-prev">↑ Prev</button>
+                  <button type="button" class="hud-btn" id="demo-next">↓ Swipe Next</button>
+                </div>
+                <div class="reel-controls">
+                  <button type="button" class="hud-btn" id="demo-save-btn" aria-pressed="true">Saved</button>
+                  <button type="button" class="hud-btn" id="demo-speed-btn">1.0x</button>
+                </div>
+              </div>
+            </div>
+
+            <aside class="queue-panel" aria-label="Resumable offline queue simulation">
+              <div>
+                <div class="queue-head">
+                  <h3>Offline Queue</h3>
+                  <span class="queue-badge" id="demo-queue-badge">1 Active</span>
+                </div>
+                <div class="queue-list" id="demo-queue-list" style="margin-top: 10px;"></div>
+              </div>
+              <div class="queue-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="demo-enqueue-btn">Cache Current Clip</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="demo-queue-pause">Pause Queue</button>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Built for Self-Hosters &amp; Home Labs</p>
+          <h2>No Plex server overhead. Just point at your folders and swipe.</h2>
+          <p>
+            Traditional cinema apps force metadata indexing and deep folder trees when you just want to enjoy your own phone backups, drone reels, travel clips, or home archive. ReelNAS brings frictionless vertical browsing straight to your NAS.
+          </p>
+        </div>
+
+        <div class="card-grid-3">
+          <article class="feature-card">
+            <span class="feature-tag">Direct Protocols</span>
+            <h3>Auto LAN &amp; Remote Switching</h3>
+            <p>Connect Synology DSM 6/7 (with OTP), fnOS, SMB2/3, WebDAV (HTTPS/IPv6), and Alist/OpenList. Configure both a LAN address and a remote URL so playback switches seamlessly when you leave home Wi-Fi.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-tag">Dual-Engine Decode</span>
+            <h3>Hardware + Pure LGPL libmpv</h3>
+            <p>MP4, MOV, and M4V stream through native AVPlayer / Media3 hardware pipelines for minimal battery draw. MKV, M2TS, AVI, RMVB, BDMV, ISO, and SRT/ASS subtitles run via clean LGPL-only libmpv.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-tag">Zero-Clip Directories</span>
+            <h3>Natural Sort &amp; Full Folder Names</h3>
+            <p>Browse nested NAS shares with natural-numeric sorting (Ep2 before Ep10) and creation/modification date sorting, plus full multi-line folder names that never truncate behind ellipsis dots.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-tag">Offline Cinema</span>
+            <h3>Resumable Batch Downloads</h3>
+            <p>HTTP Range and SMB chunked downloads survive dropped Wi-Fi and app relaunches. Queue whole folders recursively, cap concurrency, enforce Wi-Fi-only transfers, and toggle offline visibility in one tap.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-tag">Privacy Vault</span>
+            <h3>Per-Folder Face ID / Biometrics</h3>
+            <p>Lock sensitive NAS directories behind Face ID, Touch ID, or Android Biometrics with automatic background relock. Locked paths disappear from public feeds and playlist drawers until verified.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-tag">Zero Telemetry</span>
+            <h3>Hardware Keychain Isolation</h3>
+            <p>No user accounts, no cloud relay, no ad SDKs, and no cookies. NAS credentials remain inside Apple Keychain / Android Keystore, and support diagnostics strip all tokens, URLs, and IP addresses.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="screens">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Verified Real App Captures</p>
+          <h2>Clean OLED surfaces across iPhone, iPad, and Android.</h2>
+          <p>
+            Every screenshot below is captured directly from ReelNAS running its built-in royalty-free Demo Library — zero mockups, zero cluttered chrome, and full dark-room contrast.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="shot-card" style="margin: 0;">
+            <div class="shot-frame">
+              <img src="./assets/screen-reels-ios.png" alt="ReelNAS iOS vertical Reels playback with top Liquid Glass controls and right-side quick actions" loading="lazy" width="540" height="1173">
+            </div>
+            <figcaption class="shot-caption">
+              <h3>1. Instant Vertical Reels Cinema</h3>
+              <p>Edge-to-edge 9:16 portrait fill with floating top channel capsule, quick download, speed, subtitle tracks, and smooth swipe momentum.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card" style="margin: 0;">
+            <div class="shot-frame">
+              <img src="./assets/screen-nas-protocols.png" alt="ReelNAS Add NAS Source screen supporting Synology DSM, SMB2/3, WebDAV, Alist, fnOS and LAN mDNS discovery" loading="lazy" width="540" height="960">
+            </div>
+            <figcaption class="shot-caption">
+              <h3>2. Five Direct NAS Protocols</h3>
+              <p>Add Synology DSM, SMB2/3, WebDAV, Alist/OpenList, or fnOS with one-tap LAN mDNS discovery and built-in connection testing.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card" style="margin: 0;">
+            <div class="shot-frame">
+              <img src="./assets/screen-playlist-drawer.png" alt="ReelNAS playlist drawer filtering MP4 and Pro MKV videos by filename" loading="lazy" width="540" height="960">
+            </div>
+            <figcaption class="shot-caption">
+              <h3>3. Fast Drawer &amp; Filename Filter</h3>
+              <p>Jump straight to any clip inside a channel with instant filename filtering, codec badges, and zero-lag active-item highlighting.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card" style="margin: 0;">
+            <div class="shot-frame">
+              <img src="./assets/screen-offline-queue.png" alt="ReelNAS Offline Downloads manager with Offline Library Visibility toggle and resumable transfers" loading="lazy" width="540" height="960">
+            </div>
+            <figcaption class="shot-caption">
+              <h3>4. Resumable Offline Library</h3>
+              <p>Monitor available device storage, toggle Offline Library Visibility across all tabs, and resume HTTP Range or SMB transfers cleanly.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card" style="margin: 0;">
+            <div class="shot-frame">
+              <img src="./assets/screen-vault-lock.png" alt="ReelNAS Privacy Vault Locked screen requiring biometrics with Return to Public Channel option" loading="lazy" width="540" height="960">
+            </div>
+            <figcaption class="shot-caption">
+              <h3>5. Biometric Privacy Vault</h3>
+              <p>Separate private folders from everyday browsing with instant biometric unlock, auto-relock on background, and safe fallback to public channels.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card" style="margin: 0;">
+            <div class="shot-frame" style="aspect-ratio: 9 / 16;">
+              <img src="./assets/screen-ipad-cinema.png" alt="ReelNAS native iPadOS interface with top pill navigation and full-canvas video playback" loading="lazy" width="760" height="1013" style="object-position: center;">
+            </div>
+            <figcaption class="shot-caption">
+              <h3>6. Adaptive iPadOS Layout</h3>
+              <p>Native iPad top tab bar and responsive viewport geometry with effortless switching between portrait browsing and widescreen cinema.</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="ipad-feature">
+          <div class="ipad-frame">
+            <img src="./assets/screen-ipad-cinema.png" alt="ReelNAS full iPad screen layout showing Demo Library vertical and cinema controls" loading="lazy" width="760" height="1013">
+          </div>
+          <div>
+            <p class="section-kicker">Portrait Reels + Widescreen Cinema</p>
+            <h3>Smart aspect detection that respects every frame.</h3>
+            <p style="color: var(--text-secondary); margin: 0 0 16px;">
+              ReelNAS inspects true video dimensions across both hardware and LGPL libmpv decoders. Vertical and square clips fill the screen cleanly without redundant landscape buttons, while confirmed 16:9 widescreen videos unlock one-tap cinema fullscreen and pinch zoom.
+            </p>
+            <ul class="check-list">
+              <li>Automatic aspect ratio detection (including SAR pixel width/height scaling)</li>
+              <li>Clean compact top channel pill that never crowds shuffle, lock, or PiP controls</li>
+              <li>Instant resume position memory per file across cold relaunches</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Single Source of Truth Pricing</p>
+          <h2>Simple, fair pricing. Keep a real lifetime option.</h2>
+          <p>
+            Core vertical NAS playback is free forever with zero ads. Upgrade to ReelNAS Pro only if you need 30+ full-format LGPL decoding, unlimited NAS sources, multi-stream offline batch queues, and per-folder biometric locks.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <div>
+              <span class="price-badge">Core Player</span>
+              <h3>Free Forever</h3>
+              <div class="price-amount">$0 <span>/ forever</span></div>
+              <p class="price-sub muted">No sign-up · Zero ads · Zero tracking</p>
+              <ul class="check-list">
+                <li>1 private NAS source (Synology DSM, fnOS, SMB2/3, WebDAV, or Alist/OpenList)</li>
+                <li>Hardware-accelerated MP4 / MOV / M4V playback</li>
+                <li>Unlimited vertical swipe cinema browsing &amp; landscape fullscreen</li>
+                <li>2 resumable offline download slots</li>
+                <li>Bundled royalty-free Demo Library clips for instant testing</li>
+              </ul>
+            </div>
+            <a class="btn btn-secondary" href="https://testflight.apple.com/join/pwYzDJJs" target="_blank" rel="noopener noreferrer">Try Free on iOS TestFlight</a>
+          </article>
+
+          <article class="price-card featured">
+            <div>
+              <span class="price-badge">48h Launch Early-Bird: $19.99 Lifetime</span>
+              <h3>ReelNAS Pro</h3>
+              <div class="price-amount">$14.99 <span>/ year</span></div>
+              <p class="price-sub">or $29.99 Lifetime · 48h Launch Early-Bird $19.99</p>
+              <ul class="check-list">
+                <li>Everything in Free Forever</li>
+                <li>Pure LGPL libmpv 30+ full-format decoding (MKV, M2TS, AVI, RMVB, BDMV, ISO, external SRT/ASS subtitles)</li>
+                <li>Unlimited NAS sources &amp; automatic LAN / remote dual-endpoint switching</li>
+                <li>Unlimited multi-stream resumable offline queue &amp; recursive folder batch downloads</li>
+                <li>Custom import filters &amp; persistent directory sorting</li>
+                <li>Per-folder &amp; app-wide Face ID / Touch ID / Biometric privacy vault</li>
+              </ul>
+            </div>
+            <a class="btn btn-amber" href="#waitlist">Reserve $19.99 Early-Bird Alert</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="compare">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Honest Comparison</p>
+          <h2>ReelNAS vs Infuse vs VidHub vs VLC</h2>
+          <p>
+            Infuse, VidHub, and VLC are excellent tools for traditional movie walls or single-file playback. ReelNAS is purpose-built when you want fast vertical swiping across private NAS folders without sacrificing serious codec support.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th class="col-reelnas">ReelNAS</th>
+                <th>Infuse</th>
+                <th>VidHub</th>
+                <th>VLC Mobile</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Vertical Reels Swipe Cinema</td>
+                <td class="col-reelnas">Native first-class vertical feed + landscape cinema</td>
+                <td>No (poster wall / list only)</td>
+                <td>No (poster wall / list only)</td>
+                <td>No (file list player)</td>
+              </tr>
+              <tr>
+                <td>Direct NAS Protocols</td>
+                <td class="col-reelnas">Synology DSM, fnOS, SMB2/3, WebDAV, Alist/OpenList + auto LAN/remote</td>
+                <td>SMB, WebDAV, FTP, Plex/Emby/Jellyfin (no native DSM/fnOS dual-route)</td>
+                <td>SMB, WebDAV, Alist, Emby/Jellyfin/Plex</td>
+                <td>SMB, FTP, UPnP/DLNA (basic manual list)</td>
+              </tr>
+              <tr>
+                <td>Codec Engine</td>
+                <td class="col-reelnas">HW (AVPlayer/Media3) + pure LGPL libmpv (30+ formats, BDMV/ISO)</td>
+                <td>Proprietary engine (strong Dolby/HDR focus)</td>
+                <td>Custom FFmpeg/hardware playback</td>
+                <td>libVLC (broad codecs, dated mobile UX)</td>
+              </tr>
+              <tr>
+                <td>Resumable Batch Offline Queue</td>
+                <td class="col-reelnas">Recursive folder queue, HTTP Range/SMB resume, visibility toggle</td>
+                <td>Manual file sync</td>
+                <td>Basic download queue</td>
+                <td>Manual single-file download</td>
+              </tr>
+              <tr>
+                <td>Per-Folder Biometric Vault</td>
+                <td class="col-reelnas">Per-path &amp; app-wide Face ID / Biometrics with hidden feeds</td>
+                <td>App-level passcode only</td>
+                <td>Basic app lock</td>
+                <td>App-level passcode only</td>
+              </tr>
+              <tr>
+                <td>Pricing &amp; Lifetime Value</td>
+                <td class="col-reelnas">Free core · $14.99/yr or $29.99 Lifetime ($19.99 early-bird)</td>
+                <td>$12.99/yr or $99.99 Lifetime</td>
+                <td>Subscription + lifetime tiers (cloud sync focused)</td>
+                <td>Free / Open Source</td>
+              </tr>
+              <tr>
+                <td>Best Fit</td>
+                <td class="col-reelnas">Fast vertical browsing of personal NAS clips, archives &amp; mixed libraries</td>
+                <td>Apple TV / Dolby Vision home theater poster libraries</td>
+                <td>Cloud-drive + Emby/Jellyfin poster wall users</td>
+                <td>Occasional one-off local or SMB file playback</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Frequently Asked Questions</p>
+          <h2>Straight answers before you connect your NAS.</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Do I need to install Docker, Plex, Jellyfin, or a plugin on my NAS?</summary>
+            <p>No. ReelNAS speaks native Synology DSM File Station API, SMB2/3, WebDAV, fnOS, and Alist/OpenList directly from your phone or tablet. Your NAS CPU stays idle because decoding happens on your device.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How does automatic LAN and remote switching work?</summary>
+            <p>Each NAS source can store both a local LAN endpoint (such as a local IP or mDNS host) and a remote HTTPS/IPv6 endpoint. When you open ReelNAS at home it prefers high-speed LAN; on cellular or external Wi-Fi it automatically falls back to your remote route.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Why is the libmpv engine specifically compiled as pure LGPL?</summary>
+            <p>ReelNAS compiles its embedded libmpv decoder with GPL disabled (zero GPL codecs) so App Store and Google Play distribution stays 100% compliant while still handling MKV, M2TS, AVI, RMVB, BDMV, ISO, and external SRT/ASS subtitle sidecars smoothly.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does ReelNAS support Synology 2FA / OTP and self-signed HTTPS certificates?</summary>
+            <p>Yes. Synology DSM sign-in supports OTP verification codes, and private LAN/self-signed WebDAV or DSM endpoints include explicit per-source certificate trust controls stored only on your device.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Will ReelNAS ever upload my directory listings, thumbnails, or credentials?</summary>
+            <p>Never. ReelNAS has zero backend servers and zero analytics SDKs. Thumbnails, resume positions, and offline caches live strictly in local app storage, and credentials are sealed in Apple Keychain or Android Keystore.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I get the 48-hour $19.99 Lifetime early-bird price?</summary>
+            <p>Use the zero-tracker launch alert form below (or watch the GitHub repository) to get notified the moment ReelNAS Pro launches publicly on the App Store and Google Play with the 48-hour $19.99 Lifetime window.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="waitlist">
+      <div class="container">
+        <div class="waitlist-panel">
+          <div>
+            <p class="section-kicker">Zero-Tracker Launch Notification</p>
+            <h2>Get alerted for App Store &amp; Google Play launch.</h2>
+            <p style="color: var(--text-secondary); margin: 0 0 18px;">
+              To keep this website 100% cookie-free and database-free, launch notifications run through our public GitHub tracker instead of third-party email harvesting tools. You can also install the live free iOS &amp; iPadOS public beta right now on TestFlight.
+            </p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="https://testflight.apple.com/join/pwYzDJJs" target="_blank" rel="noopener noreferrer">Install Free iOS Beta (TestFlight)</a>
+              <a class="btn btn-secondary" href="./support/">Read NAS Setup Guide</a>
+            </div>
+          </div>
+
+          <form class="waitlist-form" id="launch-alert-form">
+            <div class="field-row">
+              <div class="field">
+                <label for="wl-platform">Primary Platform</label>
+                <select id="wl-platform" name="platform">
+                  <option value="iOS / iPadOS (App Store)">iOS / iPadOS (App Store)</option>
+                  <option value="Android (Google Play)">Android (Google Play)</option>
+                  <option value="Both iOS & Android">Both iOS &amp; Android</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="wl-nas">Primary NAS / Protocol</label>
+                <select id="wl-nas" name="nas">
+                  <option value="Synology DSM 6/7">Synology DSM 6/7</option>
+                  <option value="SMB2/3 (TrueNAS / Unraid / QNAP)">SMB2/3 (TrueNAS / Unraid / QNAP)</option>
+                  <option value="fnOS">fnOS</option>
+                  <option value="WebDAV (HTTPS / IPv6)">WebDAV (HTTPS / IPv6)</option>
+                  <option value="Alist / OpenList">Alist / OpenList</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="wl-note">Optional Format or Feature Request</label>
+              <input id="wl-note" name="note" type="text" maxlength="140" placeholder="e.g. Synology OTP, 4K MKV ASS subtitles, IPv6 WebDAV">
+            </div>
+            <button type="submit" class="btn btn-amber">Subscribe via GitHub Launch Alert ($19.99 Early-Bird)</button>
+            <p class="form-note">Zero external form trackers. Opens a pre-filled launch notification thread on GitHub Issues.</p>
+            <div class="form-feedback" id="wl-feedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>ReelNAS</strong> · Private Vertical NAS Video Player for iOS, iPadOS &amp; Android</div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="./privacy/">Privacy</a>
+        <a href="./terms/">Terms</a>
+        <a href="./support/">Support</a>
+        <a href="https://testflight.apple.com/join/pwYzDJJs" target="_blank" rel="noopener noreferrer">TestFlight</a>
+        <a href="https://github.com/wangyanshang/reelnas" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="./llms.txt">llms.txt</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="./assets/demo.js" defer></script>
+</body>
+</html>

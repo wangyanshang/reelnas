@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wangyanshang.github.io/reelnas/sitemap.xml
