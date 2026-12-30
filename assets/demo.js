@@ -3,8 +3,8 @@
 
   var CHANNELS = {
     all: {
-      label: 'All Private NAS',
-      route: 'LAN · 10Gbps SMB3',
+      label: 'All NAS',
+      route: 'LAN · SMB3',
       theme: 'indigo',
       clips: [
         {
