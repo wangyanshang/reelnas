@@ -36,4 +36,11 @@
   - Per-folder & app-wide Face ID / Touch ID / Biometric privacy vault lock
 
 ## Release Status
-- iOS & iPadOS public beta is available free via Apple TestFlight (`https://testflight.apple.com/join/pwYzDJJs`); App Store and Google Play public releases are in final launch preparation.
+- **Google Play:** `v1.0.0` live (`v1.1.0` verified and queued for staggered rollout)
+- **iOS & iPadOS (TestFlight):** `v1.0.16` in beta testing (`https://testflight.apple.com/join/pwYzDJJs`)
+- **Huawei AppGallery (Android & HarmonyOS NEXT):** `v1.0.0` in review
+
+## Release History
+- **2026-12-31 · Android v1.1.0 (Verified · Rollout Queued):** Full NAS folder browsing with name/date sorting; hardened online streaming and seeking across Synology DSM, Alist/OpenList, SMB2/3, WebDAV, and fnOS; fixed MKV playback black screen; 16:9 widescreen defaults to original aspect ratio with immersive Full Landscape viewing; redesigned sleek cinema scrubber and bottom navigation bar.
+- **2026-12-30 · iOS v1.0.16 (TestFlight):** Resolved large-file NAS playback stalls, added first-launch highlights onboarding, and one-tap anonymous diagnostics.
+- **2026-12-25 · Android v1.0.0 & HarmonyOS NEXT v1.0.0:** Initial release featuring multi-protocol private NAS vertical playback, offline vault, and built-in royalty-free demo clips.

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="dark light">
   <title>ReelNAS — Turn Your Private NAS Into a Fast, Zero-Ad Vertical Cinema</title>
   <meta name="description" content="Turn your private NAS into a fast, zero-ad vertical cinema. Swipe Synology DSM, fnOS, SMB2/3, WebDAV, and Alist/OpenList video libraries like Reels with pure LGPL 30+ format playback, resumable offline queues, and Face ID privacy lock.">
   <link rel="canonical" href="https://wangyanshang.github.io/reelnas/">
@@ -33,7 +33,7 @@
         "@type": "SoftwareApplication",
         "name": "ReelNAS",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "iOS 17+, iPadOS 17+, Android 8+",
+        "operatingSystem": "iOS 17+, iPadOS 17+, Android 8+, HarmonyOS NEXT",
         "url": "https://wangyanshang.github.io/reelnas/",
         "installUrl": "https://testflight.apple.com/join/pwYzDJJs",
         "image": "https://wangyanshang.github.io/reelnas/assets/og-reelnas.png",
@@ -41,6 +41,7 @@
           "https://wangyanshang.github.io/reelnas/assets/screen-reels-ios.png",
           "https://wangyanshang.github.io/reelnas/assets/screen-nas-protocols.png",
           "https://wangyanshang.github.io/reelnas/assets/screen-offline-queue.png",
+          "https://wangyanshang.github.io/reelnas/assets/screen-cinema-mkv-android.png",
           "https://wangyanshang.github.io/reelnas/assets/screen-ipad-cinema.png"
         ],
         "description": "Turn your private NAS into a fast, zero-ad vertical cinema. Connect directly to Synology DSM, fnOS, SMB2/3, WebDAV, and Alist/OpenList with automatic LAN and remote switching, pure LGPL libmpv decoding for 30+ formats, resumable offline queues, and a per-folder biometric privacy vault.",
@@ -125,6 +126,7 @@
         <a class="hide-sm" href="#screens">Screenshots</a>
         <a class="hide-sm" href="#compare">Compare</a>
         <a class="hide-sm" href="#pricing">Pricing</a>
+        <a class="hide-sm" href="#releases">Releases</a>
         <a href="./support/">Support</a>
         <a class="nav-cta" href="#waitlist">Launch Alert</a>
       </nav>
@@ -148,7 +150,7 @@
             <a class="btn btn-secondary" href="#waitlist">Get $19.99 Early-Bird Alert</a>
           </div>
           <p class="hero-meta">
-            No media server required · No account sign-in · Zero ads or tracking SDKs · App Store &amp; Google Play launch coming soon.
+            No media server required · Zero ads or tracking SDKs · Google Play v1.0.0 live (v1.1.0 rollout queued) · iOS TestFlight v1.0.16 beta · AppGallery v1.0.0 in review.
           </p>
           <div class="telemetry-strip" aria-label="Key capabilities">
             <div class="telemetry-item">
@@ -331,12 +333,12 @@
           </figure>
 
           <figure class="shot-card" style="margin: 0;">
-            <div class="shot-frame" style="aspect-ratio: 9 / 16;">
-              <img src="./assets/screen-ipad-cinema.png" alt="ReelNAS native iPadOS interface with top pill navigation and full-canvas video playback" loading="lazy" width="760" height="1013" style="object-position: center;">
+            <div class="shot-frame">
+              <img src="./assets/screen-cinema-mkv-android.png" alt="ReelNAS Android v1.1.0 widescreen 16:9 MKV playback with original aspect fit, Full Landscape button, and sleek cinema scrubber" loading="lazy" width="540" height="960">
             </div>
             <figcaption class="shot-caption">
-              <h3>6. Adaptive iPadOS Layout</h3>
-              <p>Native iPad top tab bar and responsive viewport geometry with effortless switching between portrait browsing and widescreen cinema.</p>
+              <h3>6. 16:9 Widescreen MKV &amp; Cinema Scrubber</h3>
+              <p>Confirmed 16:9 clips default to original aspect ratio with one-tap Full Landscape, pure LGPL MKV decoding, and a refined cinema scrubber.</p>
             </figcaption>
           </figure>
         </div>
@@ -517,7 +519,7 @@
           </details>
           <details class="faq-item">
             <summary>How do I get the 48-hour $19.99 Lifetime early-bird price?</summary>
-            <p>Use the zero-tracker launch alert form below (or watch the GitHub repository) to get notified the moment ReelNAS Pro launches publicly on the App Store and Google Play with the 48-hour $19.99 Lifetime window.</p>
+            <p>Use the zero-tracker release alert form below (or watch the GitHub repository) to get notified as App Store public launch and Android v1.1.0 rollout go live with the 48-hour $19.99 Lifetime window.</p>
           </details>
         </div>
       </div>
@@ -527,11 +529,25 @@
       <div class="container">
         <div class="waitlist-panel">
           <div>
-            <p class="section-kicker">Zero-Tracker Launch Notification</p>
-            <h2>Get alerted for App Store &amp; Google Play launch.</h2>
-            <p style="color: var(--text-secondary); margin: 0 0 18px;">
-              To keep this website 100% cookie-free and database-free, launch notifications run through our public GitHub tracker instead of third-party email harvesting tools. You can also install the live free iOS &amp; iPadOS public beta right now on TestFlight.
+            <p class="section-kicker">Availability &amp; Release Alerts</p>
+            <h2>Current channel status and launch alerts</h2>
+            <p style="color: var(--text-secondary); margin: 0 0 16px;">
+              To keep this website 100% cookie-free and database-free, release notifications run through our public GitHub tracker instead of third-party email harvesting tools.
             </p>
+            <ul class="status-list" aria-label="Platform release availability">
+              <li class="status-item">
+                <span class="status-channel">Google Play</span>
+                <span class="status-state is-live">v1.0.0 live · v1.1.0 verified &amp; rollout queued</span>
+              </li>
+              <li class="status-item">
+                <span class="status-channel">iOS TestFlight</span>
+                <span class="status-state is-beta">v1.0.16 in beta testing</span>
+              </li>
+              <li class="status-item">
+                <span class="status-channel">Huawei AppGallery (Android &amp; HarmonyOS NEXT)</span>
+                <span class="status-state">v1.0.0 in review</span>
+              </li>
+            </ul>
             <div class="btn-row">
               <a class="btn btn-primary" href="https://testflight.apple.com/join/pwYzDJJs" target="_blank" rel="noopener noreferrer">Install Free iOS Beta (TestFlight)</a>
               <a class="btn btn-secondary" href="./support/">Read NAS Setup Guide</a>
@@ -568,6 +584,57 @@
             <div class="form-feedback" id="wl-feedback" role="status" aria-live="polite"></div>
           </form>
         </div>
+      </div>
+    </section>
+    <section class="section" id="releases" aria-labelledby="releases-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Verified changelog</p>
+          <h2 id="releases-heading">Release History</h2>
+          <p>Reverse-chronological record of verified and live platform builds.</p>
+        </div>
+
+        <ol class="release-list">
+          <li class="release-item is-latest">
+            <div class="release-meta">
+              <div class="release-date-row">
+                <span class="release-dot" aria-hidden="true"></span>
+                <time class="release-date" datetime="2026-12-31">2026-12-31</time>
+              </div>
+              <div class="release-version">Android v1.1.0</div>
+              <span class="release-badge">Verified · Rollout Queued</span>
+            </div>
+            <p class="release-summary">
+              Full NAS folder browsing with name/date sorting; hardened online streaming and seeking across Synology DSM, Alist/OpenList, SMB2/3, WebDAV, and fnOS; fixed MKV playback black screen; 16:9 widescreen defaults to original aspect ratio with immersive Full Landscape viewing; redesigned sleek cinema scrubber and bottom navigation bar.
+            </p>
+          </li>
+
+          <li class="release-item">
+            <div class="release-meta">
+              <div class="release-date-row">
+                <span class="release-dot" aria-hidden="true"></span>
+                <time class="release-date" datetime="2026-12-30">2026-12-30</time>
+              </div>
+              <div class="release-version">iOS v1.0.16 (TestFlight)</div>
+            </div>
+            <p class="release-summary">
+              Resolved large-file NAS playback stalls, added first-launch highlights onboarding, and one-tap anonymous diagnostics.
+            </p>
+          </li>
+
+          <li class="release-item">
+            <div class="release-meta">
+              <div class="release-date-row">
+                <span class="release-dot" aria-hidden="true"></span>
+                <time class="release-date" datetime="2026-12-25">2026-12-25</time>
+              </div>
+              <div class="release-version">Android v1.0.0 &amp; HarmonyOS NEXT v1.0.0</div>
+            </div>
+            <p class="release-summary">
+              Initial release featuring multi-protocol private NAS vertical playback, offline vault, and built-in royalty-free demo clips.
+            </p>
+          </li>
+        </ol>
       </div>
     </section>
   </main>

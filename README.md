@@ -26,6 +26,12 @@
 | **Free Forever** | `$0` | 1 NAS source, hardware MP4/MOV/M4V playback, unlimited vertical swipe cinema, 2 offline download slots, bundled royalty-free demo clips, zero ads |
 | **ReelNAS Pro** | `$14.99 / year` or `$29.99` Lifetime (`$19.99` 48h Launch Early-Bird) | 30+ full-format pure LGPL `libmpv` playback (MKV, M2TS, AVI, RMVB, BDMV, ISO, SRT/ASS), unlimited NAS sources, unlimited multi-stream resumable offline queue & folder batch downloads, custom import filters, per-folder & app-wide biometric privacy vault |
 
+## Release Availability
+
+- **Google Play:** `v1.0.0` live (`v1.1.0` verified & queued for staggered rollout)
+- **iOS TestFlight:** `v1.0.16` in beta testing (`https://testflight.apple.com/join/pwYzDJJs`)
+- **Huawei AppGallery (Android & HarmonyOS NEXT):** `v1.0.0` in review
+
 ## Repository Layout
 
 - `index.html` — Landing page with interactive vertical NAS swipe + offline queue preview, verified Demo Library app screenshots, single-source pricing, competitor comparison (ReelNAS vs Infuse vs VidHub vs VLC), FAQ, zero-cost launch alert form, and `SoftwareApplication` + `FAQPage` JSON-LD
