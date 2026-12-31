@@ -29,7 +29,7 @@
 ## Release Availability
 
 - **Google Play:** `v1.0.0` live (`v1.1.0` verified & queued for staggered rollout)
-- **iOS & iPadOS (TestFlight):** Public beta live (`https://testflight.apple.com/join/pwYzDJJs`); `v1.0.16` verified in internal testing
+- **iOS & iPadOS (TestFlight):** Public beta live (`https://testflight.apple.com/join/pwYzDJJs`); `v1.0.17` verified in internal testing
 - **Huawei AppGallery (Android):** `v1.0.0` in review
 - **HarmonyOS NEXT:** Coming soon (update in progress)
 
