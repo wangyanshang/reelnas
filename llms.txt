@@ -37,11 +37,12 @@
 
 ## Release Status
 - **Google Play:** `v1.0.0` live (`v1.1.0` verified and queued for staggered rollout)
-- **iOS & iPadOS (TestFlight):** Public beta live (`https://testflight.apple.com/join/pwYzDJJs`); `v1.0.17` verified in internal testing
+- **iOS & iPadOS (TestFlight):** Public beta live (`https://testflight.apple.com/join/pwYzDJJs`); `v1.0.18` in internal TestFlight
 - **Huawei AppGallery (Android):** `v1.0.0` in review
 - **HarmonyOS NEXT:** Coming soon (update in progress)
 
 ## Release History
+- **2027-01-02 · iOS v1.0.18 (Internal TestFlight):** Fixed crashes during LAN SMB downloads and playback, improved large-file resumable transfer stability and background/foreground handoff, and hardened multi-threaded playback state synchronization.
 - **2026-12-31 · iOS v1.0.17 (TestFlight Beta):** Unlocked free iCloud config sync for all users covering 12 synced preferences and directory sorting; added cross-platform desensitized JSON config backup and lossless import, native Apple Offer Code redemption, and a manual Light/Dark appearance switcher keeping pure OLED black video playback.
 - **2026-12-31 · Android v1.1.0 (Verified · Rollout Queued):** Full NAS folder browsing with name/date sorting; hardened online streaming and seeking across Synology DSM, Alist/OpenList, SMB2/3, WebDAV, and fnOS; fixed MKV playback black screen; 16:9 widescreen defaults to original aspect ratio with immersive Full Landscape viewing; redesigned sleek cinema scrubber and bottom navigation bar.
 - **2026-12-30 · iOS v1.0.16 (Internal TestFlight):** Resolved large-file NAS playback stalls, added first-launch highlights onboarding, and one-tap anonymous diagnostics.
